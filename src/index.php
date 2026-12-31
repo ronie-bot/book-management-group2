@@ -25,7 +25,7 @@ $totalCategories = $catStmt->fetchColumn();
     </nav>
 
     <main class="container">
-        <h1>Book Management System</h1>
+        <h1>Library Dashboard</h1>
         <p>Manage library books and categories.</p>
 
         <div class="summary">
