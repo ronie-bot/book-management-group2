@@ -27,6 +27,16 @@ $totalCategories = $catStmt->fetchColumn();
     <main class="container">
         <h1>Book Management System</h1>
         <p>Manage library books and categories.</p>
+
+        <div class="summary">
+            <p><strong>Total Books:</strong> <?= (int) $totalBooks ?></p>
+            <p><strong>Total Categories:</strong> <?= (int) $totalCategories ?></p>
+        </div>
+
+        <p>
+            <a href="/books/list.php" class="btn">View Books</a>
+            <a href="/books/add.php" class="btn">Add New Book</a>
+        </p>
     </main>
 </body>
 </html>
