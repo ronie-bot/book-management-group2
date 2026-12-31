@@ -4,6 +4,10 @@ require_once __DIR__ . '/config/db.php';
 $bookStmt = $pdo->prepare("SELECT COUNT(*) FROM books");
 $bookStmt->execute();
 $totalBooks = $bookStmt->fetchColumn();
+
+$catStmt = $pdo->prepare("SELECT COUNT(*) FROM categories");
+$catStmt->execute();
+$totalCategories = $catStmt->fetchColumn();
 ?>
 <!DOCTYPE html>
 <html lang="en">
