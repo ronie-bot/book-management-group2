@@ -6,6 +6,13 @@
     <link rel="stylesheet" href="/assets/css/style.css">
 </head>
 <body>
+    <nav>
+        <a href="/index.php">Home</a>
+        <a href="/books/list.php">Books</a>
+        <a href="/books/add.php">Add Book</a>
+        <a href="/categories/index.php">Categories</a>
+    </nav>
+
     <main class="container">
         <h1>Book Management System</h1>
         <p>Manage library books and categories.</p>
