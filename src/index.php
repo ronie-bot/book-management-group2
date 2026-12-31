@@ -1,3 +1,10 @@
+<?php
+require_once __DIR__ . '/config/db.php';
+
+$bookStmt = $pdo->prepare("SELECT COUNT(*) FROM books");
+$bookStmt->execute();
+$totalBooks = $bookStmt->fetchColumn();
+?>
 <!DOCTYPE html>
 <html lang="en">
 <head>
