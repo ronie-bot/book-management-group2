@@ -1,0 +1,75 @@
+<?php
+require_once __DIR__ . '/../config/db.php';
+
+$errors = [];
+$success = '';
+
+$title = '';
+$author = '';
+$isbn = '';
+$categoryId = '';
+$yearPublished = '';
+$quantity = '1';
+
+// Load categories for dropdown using a prepared statement
+$catStmt = $pdo->prepare('SELECT id, name FROM categories ORDER BY name ASC');
+$catStmt->execute();
+$categories = $catStmt->fetchAll(PDO::FETCH_ASSOC);
+?>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Book — Book Management System</title>
+    <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+    <nav>
+        <a href="../index.php">Dashboard</a>
+        <a href="list.php">Books</a>
+        <a href="add.php">Add Book</a>
+        <a href="../categories/index.php">Categories</a>
+    </nav>
+
+    <div class="container">
+        <h1>Add New Book</h1>
+
+        <form method="POST" action="add.php" class="form-box">
+            <label for="title">Title</label>
+            <input type="text" id="title" name="title" maxlength="255" required
+                   value="<?= htmlspecialchars($title, ENT_QUOTES, 'UTF-8') ?>">
+
+            <label for="author">Author</label>
+            <input type="text" id="author" name="author" maxlength="255" required
+                   value="<?= htmlspecialchars($author, ENT_QUOTES, 'UTF-8') ?>">
+
+            <label for="isbn">ISBN</label>
+            <input type="text" id="isbn" name="isbn" maxlength="20" required
+                   value="<?= htmlspecialchars($isbn, ENT_QUOTES, 'UTF-8') ?>">
+
+            <label for="category_id">Category</label>
+            <select id="category_id" name="category_id" required>
+                <option value="">-- Select Category --</option>
+                <?php foreach ($categories as $cat): ?>
+                    <option value="<?= (int)$cat['id'] ?>"
+                        <?= ($categoryId === (string)$cat['id']) ? 'selected' : '' ?>>
+                        <?= htmlspecialchars($cat['name'], ENT_QUOTES, 'UTF-8') ?>
+                    </option>
+                <?php endforeach; ?>
+            </select>
+
+            <label for="year_published">Year Published</label>
+            <input type="number" id="year_published" name="year_published" min="1000" max="<?= (int)date('Y') + 1 ?>" required
+                   value="<?= htmlspecialchars($yearPublished, ENT_QUOTES, 'UTF-8') ?>">
+
+            <label for="quantity">Quantity</label>
+            <input type="number" id="quantity" name="quantity" min="1" required
+                   value="<?= htmlspecialchars($quantity, ENT_QUOTES, 'UTF-8') ?>">
+
+            <button type="submit" class="btn">Save Book</button>
+            <a href="list.php" class="btn btn-secondary">Cancel</a>
+        </form>
+    </div>
+</body>
+</html>
