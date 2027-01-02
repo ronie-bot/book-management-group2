@@ -44,6 +44,37 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     if (!ctype_digit($quantity) || (int)$quantity < 1) {
         $errors[] = 'Quantity must be at least 1.';
     }
+
+    if (empty($errors)) {
+        try {
+            $stmt = $pdo->prepare(
+                'INSERT INTO books (title, author, isbn, category_id, year_published, quantity)
+                 VALUES (?, ?, ?, ?, ?, ?)'
+            );
+            $stmt->execute([
+                $title,
+                $author,
+                $isbn,
+                (int)$categoryId,
+                (int)$yearPublished,
+                (int)$quantity,
+            ]);
+
+            $success = 'Book added successfully.';
+            $title = '';
+            $author = '';
+            $isbn = '';
+            $categoryId = '';
+            $yearPublished = '';
+            $quantity = '1';
+        } catch (PDOException $e) {
+            if ($e->getCode() === '23000') {
+                $errors[] = 'A book with that ISBN already exists (or the selected category is invalid).';
+            } else {
+                $errors[] = 'Database error while saving the book. Please try again.';
+            }
+        }
+    }
 }
 ?>
 <!DOCTYPE html>
@@ -64,6 +95,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
     <div class="container">
         <h1>Add New Book</h1>
+
+        <?php if ($success !== ''): ?>
+            <div class="alert success">
+                <?= htmlspecialchars($success, ENT_QUOTES, 'UTF-8') ?>
+                <a href="list.php">View book list</a>
+            </div>
+        <?php endif; ?>
 
         <?php if (!empty($errors)): ?>
             <div class="alert error">
